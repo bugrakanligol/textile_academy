@@ -1,0 +1,12 @@
+{
+  "name": "textile-buyer-academy",
+  "version": "1.0.0",
+  "description": "EU Textile Regulations - Buyer's Guide",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

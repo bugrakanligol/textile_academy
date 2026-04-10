@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EU Textile Sustainability Regulations Academy</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#1a1a1a;background:#fff;font-size:14px;line-height:1.6}
+.prog-row{display:flex;align-items:center;gap:12px;padding:14px 24px;border-bottom:1px solid #f0f0f0;background:#fff;position:sticky;top:0;z-index:10}
+.prog-track{flex:1;height:2px;background:#f0f0f0;border-radius:2px;overflow:hidden}
+.prog-fill{height:100%;background:#1a1a1a;border-radius:2px;transition:width .4s;width:0%}
+.prog-txt{font-size:11px;color:#888;white-space:nowrap}
+.root{display:grid;grid-template-columns:218px 1fr;min-height:calc(100vh - 45px)}
+.sidebar{border-right:1px solid #f0f0f0;padding:14px 0;background:#fafafa;overflow-y:auto}
+.sidebar-label{font-size:10px;font-weight:600;color:#bbb;letter-spacing:.08em;text-transform:uppercase;padding:0 16px 8px}
+.nav-btn{display:flex;align-items:center;gap:10px;width:100%;padding:7px 16px;background:none;border:none;cursor:pointer;font-size:12px;color:#666;text-align:left;transition:background .1s;line-height:1.4}
+.nav-btn:hover{background:#f0f0f0;color:#1a1a1a}
+.nav-btn.active{color:#1a1a1a;background:#fff;font-weight:500;border-right:2px solid #1a1a1a}
+.nav-btn.done{color:#16a34a}
+.nav-btn.done .dot{background:#dcfce7;color:#16a34a;border-color:#bbf7d0}
+.dot{width:18px;height:18px;border-radius:50%;border:1px solid #e5e5e5;display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0;color:#999;background:#fff;flex-shrink:0}
+.nav-btn.active .dot{border-color:#1a1a1a;color:#1a1a1a}
+.content{padding:28px 40px 60px;min-width:0;max-width:780px}
+.panel{display:none}.panel.active{display:block}
+.eyebrow{font-size:11px;color:#999;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.mod-title{font-size:21px;font-weight:600;line-height:1.25;margin-bottom:24px;padding-bottom:18px;border-bottom:1px solid #f0f0f0}
+.sh{font-size:11px;font-weight:600;color:#999;text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px;margin-top:24px}
+.sh:first-of-type{margin-top:0}
+p{font-size:13px;color:#444;line-height:1.75;margin-bottom:9px}
+p:last-child{margin-bottom:0}
+ul{font-size:13px;color:#444;line-height:1.95;margin-left:18px}
+.callout{border-left:2px solid #e5e5e5;padding:10px 14px;margin:12px 0;font-size:12.5px;color:#555;line-height:1.65;border-radius:0 6px 6px 0}
+.callout.info{border-color:#3b82f6;background:#eff6ff;color:#1d4ed8}
+.callout.warn{border-color:#f59e0b;background:#fffbeb;color:#92400e}
+.callout.ok{border-color:#22c55e;background:#f0fdf4;color:#15803d}
+.callout.red{border-color:#ef4444;background:#fef2f2;color:#b91c1c}
+.cl{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;display:block;opacity:.7}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.metric{padding:14px;background:#fafafa;border-radius:8px;text-align:center;border:1px solid #f0f0f0}
+.mn{font-size:20px;font-weight:600;color:#1a1a1a;display:block;line-height:1}
+.ml{font-size:11px;color:#888;margin-top:4px;line-height:1.4}
+.tl{padding-left:20px;position:relative;margin:10px 0}
+.tl::before{content:'';position:absolute;left:5px;top:6px;bottom:6px;width:1px;background:#e5e5e5}
+.tli{position:relative;margin-bottom:14px}
+.tli::before{content:'';position:absolute;left:-17px;top:6px;width:8px;height:8px;border-radius:50%;background:#fff;border:1.5px solid #ccc}
+.ty{font-size:11px;color:#999;margin-bottom:2px}
+.tn{font-size:13px;font-weight:500;display:block;margin-bottom:2px;color:#1a1a1a}
+.td{font-size:12px;color:#666;line-height:1.55}
+.pill{display:inline-block;padding:2px 9px;border-radius:100px;font-size:11px;margin:2px;background:#f5f5f5;color:#555;border:1px solid #e5e5e5}
+.pill.b{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}
+.pill.g{background:#f0fdf4;color:#15803d;border-color:#bbf7d0}
+.pill.a{background:#fffbeb;color:#92400e;border-color:#fde68a}
+.pill.r{background:#fef2f2;color:#b91c1c;border-color:#fca5a5}
+.divider{height:1px;background:#f0f0f0;margin:20px 0}
+table{width:100%;border-collapse:collapse;font-size:12px;margin:12px 0}
+th{font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:#999;padding:7px 10px;border-bottom:1px solid #f0f0f0;text-align:left;font-weight:600}
+td{padding:8px 10px;border-bottom:1px solid #f5f5f5;color:#555;vertical-align:top;line-height:1.5}
+tr:last-child td{border:none}
+.lc{font-weight:500;color:#1a1a1a}
+.mc{background:#fafafa;border-radius:8px;padding:11px;border:1px solid #f0f0f0}
+.mt{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#888;margin-bottom:5px}
+.md{font-size:12px;color:#555;line-height:1.55}
+.quiz-area{margin-top:28px;padding-top:22px;border-top:1px solid #f0f0f0}
+.qh{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:#999;margin-bottom:16px}
+.qi{margin-bottom:20px}
+.ql{font-size:11px;color:#bbb;margin-bottom:5px}
+.qt{font-size:13px;color:#1a1a1a;line-height:1.55;margin-bottom:9px;font-weight:500}
+.opts{display:flex;flex-direction:column;gap:5px}
+.opt{padding:8px 12px;border:1px solid #e5e5e5;border-radius:6px;background:#fff;cursor:pointer;font-size:12.5px;color:#555;text-align:left;transition:all .12s;font-family:inherit}
+.opt:hover{border-color:#ccc;color:#1a1a1a}
+.opt.c{background:#f0fdf4;border-color:#86efac;color:#15803d;pointer-events:none}
+.opt.w{background:#fef2f2;border-color:#fca5a5;color:#b91c1c;pointer-events:none}
+.opt.off{pointer-events:none;opacity:.4}
+.fb{font-size:12px;margin-top:7px;line-height:1.6;padding:0 2px}
+.tutor-area{margin-top:28px;padding-top:22px;border-top:1px solid #f0f0f0}
+.th{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:#999;margin-bottom:12px}
+.msgs{min-height:60px;max-height:200px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.mu{align-self:flex-end;background:#1a1a1a;color:#fff;border-radius:12px 12px 2px 12px;padding:7px 12px;font-size:12.5px;line-height:1.6;max-width:86%}
+.ma{align-self:flex-start;background:#f5f5f5;color:#444;border-radius:12px 12px 12px 2px;padding:7px 12px;font-size:12.5px;line-height:1.6;max-width:86%}
+.ma.loading{opacity:.5;font-style:italic}
+.ir{display:flex;gap:8px}
+.ci{flex:1;background:#fff;border:1px solid #e5e5e5;border-radius:8px;padding:7px 11px;font-family:inherit;font-size:12.5px;color:#1a1a1a;outline:none}
+.ci:focus{border-color:#aaa}
+.ci::placeholder{color:#bbb}
+.ab{background:#fff;border:1px solid #e5e5e5;border-radius:8px;padding:7px 16px;font-size:12.5px;font-weight:500;cursor:pointer;color:#444;font-family:inherit}
+.ab:hover{background:#f5f5f5;border-color:#ccc;color:#1a1a1a}
+.ab:disabled{opacity:.35;cursor:default}
+.nav-row{display:flex;justify-content:space-between;align-items:center;margin-top:28px;padding-top:18px;border-top:1px solid #f0f0f0}
+.ni{font-size:11px;color:#bbb}
+.bb{background:#fff;border:1px solid #e5e5e5;border-radius:6px;padding:7px 16px;font-size:12.5px;cursor:pointer;color:#666;font-family:inherit}
+.bb:hover{background:#f5f5f5}
+.bf{background:#1a1a1a;border:1px solid #1a1a1a;border-radius:6px;padding:7px 16px;font-size:12.5px;cursor:pointer;color:#fff;font-weight:500;font-family:inherit}
+.bf:hover{background:#333}
+.bfin{background:#fff;border:1px solid #22c55e;border-radius:6px;padding:7px 16px;font-size:12.5px;cursor:pointer;color:#15803d;font-weight:500;font-family:inherit}
+.bfin:hover{background:#f0fdf4}
+</style>
+</head>
+<body>
+
+<div class="prog-row">
+  <div class="prog-track"><div class="prog-fill" id="pf"></div></div>
+  <div class="prog-txt" id="pl">0 / 10 modules</div>
+</div>
+
+<div class="root">
+<div class="sidebar">
+  <div class="sidebar-label">Course Modules</div>
+  <button class="nav-btn active" onclick="go(0)" id="n0"><span class="dot" id="d0">1</span>EPR & The Textile Problem</button>
+  <button class="nav-btn" onclick="go(1)" id="n1"><span class="dot" id="d1">2</span>Revised WFD — Textile EPR Mandate</button>
+  <button class="nav-btn" onclick="go(2)" id="n2"><span class="dot" id="d2">3</span>ESPR & Unsold Goods Ban</button>
+  <button class="nav-btn" onclick="go(3)" id="n3"><span class="dot" id="d3">4</span>Digital Product Passport</button>
+  <button class="nav-btn" onclick="go(4)" id="n4"><span class="dot" id="d4">5</span>National EPR Schemes</button>
+  <button class="nav-btn" onclick="go(5)" id="n5"><span class="dot" id="d5">6</span>Brand Compliance Obligations</button>
+  <button class="nav-btn" onclick="go(6)" id="n6"><span class="dot" id="d6">7</span>CSRD, CSDDD & Omnibus I</button>
+  <button class="nav-btn" onclick="go(7)" id="n7"><span class="dot" id="d7">8</span>CSRD &amp; ESRS — Reporting Standards</button>
+  <button class="nav-btn" onclick="go(8)" id="n8"><span class="dot" id="d8">9</span>Anti-Greenwashing Rules</button>
+  <button class="nav-btn" onclick="go(8)" id="n9"><span class="dot" id="d9">9</span>Global Textile EPR Landscape</button>
+  <button class="nav-btn" onclick="go(9)" id="n10"><span class="dot" id="d10">10</span>2025–2030 Compliance Roadmap</button>
+</div>
+
+<div class="content">
+
+<!-- M1 -->
+<div class="panel active" id="p0">
+  <div class="eyebrow">Module 01 · Foundation</div>
+  <div class="mod-title">EPR & The Textile Waste Problem</div>
+  <div class="sh">Why textiles urgently need EPR</div>
+  <p>The EU textile and clothing sector generates €170 billion in annual turnover and employs 1.3 million people. But its environmental footprint is severe — in 2020 it was the third-highest consumption area for water and land use, and fifth-highest for greenhouse gas emissions. In 2019 alone, about 12.6 million tonnes of textile waste were generated in the EU, yet only one-fifth was separately collected for reuse or recycling.</p>
+  <div class="row3">
+    <div class="metric"><span class="mn">12.6M</span><div class="ml">tonnes of textile waste generated in EU (2019)</div></div>
+    <div class="metric"><span class="mn">~20%</span><div class="ml">separately collected for reuse or recycling</div></div>
+    <div class="metric"><span class="mn">4–9%</span><div class="ml">of unsold textiles destroyed before ever being worn</div></div>
+  </div>
+  <div class="divider"></div>
+  <div class="sh">What EPR means for textiles</div>
+  <p>Under mandatory, fee-based EPR, brands, retailers, and online marketplaces placing clothing, footwear, and household textiles on the market become responsible for managing those products when consumers discard them. Responsibility may be financial, organisational, or both.</p>
+  <div class="callout info"><span class="cl">EPR definition (OECD)</span>An environmental policy approach in which a producer's responsibility for a product is extended to the post-consumer stage of the product's life cycle. Under EPR legislation, businesses placing products on the market (obligated producers) become responsible for managing their products when discarded by consumers.</div>
+  <div class="divider"></div>
+  <div class="sh">Two ways to comply</div>
+  <div class="row2">
+    <div class="mc"><div class="mt">Individual compliance</div><div class="md">Companies put in place their own collection, sorting, reuse, and recycling systems. Rare for textiles due to cost and scale.</div></div>
+    <div class="mc"><div class="mt">Collective compliance via PRO</div><div class="md">Companies join a Producer Responsibility Organisation (PRO), which fulfils obligations on their behalf and is funded through fees each producer pays.</div></div>
+  </div>
+  <div class="callout ok"><span class="cl">Ring-fenced funding</span>In fee-based EPR, funding remains dedicated to after-use management of the product and related activities (data-gathering, R&D support). These activities must be clearly defined in the EPR legislation and in the PRO's responsibilities.</div>
+  <div class="divider"></div>
+  <div class="sh">The scale of the problem</div>
+  <p>Today's system fails at multiple points. In the EU, only about 1 in 5 discarded textiles is separately collected. Of those collected, more than 80% of reusable clothing is exported after sorting — often to countries lacking the infrastructure to manage it sustainably. Fast fashion has accelerated overproduction, and an estimated 5.6 million tonnes of CO₂ are generated every year simply from the destruction of unsold textiles.</p>
+  <div class="quiz-area" id="qb0"></div>
+  <div class="tutor-area"><div class="th">AI Tutor</div><div class="msgs" id="ca0"></div><div class="ir"><input class="ci" id="ci0" placeholder="Ask about EPR and the textile waste problem…" onkeydown="if(event.key==='Enter')ask(0)"><button class="ab" id="sb0" onclick="ask(0)">Ask</button></div></div>
+  <div class="nav-row"><span class="ni">1 of 11</span><button class="bf" onclick="nxt(0)">Next →</button></div>
+</div>
+
+<!-- M2 -->
+<div class="panel" id="p1">
+  <div class="eyebrow">Module 02 · Legislation</div>
+  <div class="mod-title">Revised Waste Framework Directive — Textile EPR Mandate</div>
+  <div class="sh">What the revised WFD introduces</div>
+  <p>The targeted revision of the Waste Framework Directive (WFD) entered into force on 16 October 2025. For the first time it introduces mandatory, harmonised EPR schemes specifically for textiles and footwear across all EU Member States. It also sets binding food waste reduction targets, but textiles are the primary focus here.</p>
+  <div class="callout info"><span class="cl">Two main levers for textiles</span>First, mandatory EPR schemes where producers pay a fee per product placed on the market — financing collection, sorting, reuse, and recycling. Second, new rules classifying all separately collected textiles as waste, requiring sorting before export and subjecting unsorted shipments to the Waste Shipment Regulation.</div>
+  <div class="divider"></div>
+  <div class="sh">Key timelines</div>
+  <div class="tl">
+    <div class="tli"><div class="ty">1 January 2025</div><span class="tn">Separate textile collection mandatory</span><div class="td">All EU Member States must have a separate system for collection of textiles for reuse, preparation for reuse, and recycling.</div></div>
+    <div class="tli"><div class="ty">16 October 2025</div><span class="tn">Revised WFD enters into force</span><div class="td">Harmonised textile EPR framework becomes EU law. Member States have 20 months to transpose into national law.</div></div>
+    <div class="tli"><div class="ty">By June 2027</div><span class="tn">National transposition deadline</span><div class="td">All Member States must transpose textile EPR rules into national law.</div></div>
+    <div class="tli"><div class="ty">By April 2028</div><span class="tn">National schemes fully operational</span><div class="td">Registration, reporting, and EPR fees apply in all Member States.</div></div>
+    <div class="tli"><div class="ty">From April 2029</div><span class="tn">Micro-enterprises included</span><div class="td">Requirements extend to micro-enterprises.</div></div>
+  </div>
+  <div class="divider"></div>
+  <div class="sh">Who is an "obligated producer"?</div>
+  <div class="callout warn"><span class="cl">Three categories of obligated producers</span>1. Manufacturers — companies making textile products within a Member State, including online suppliers outside the MS who sell directly to end users. 2. Importers — wholesalers and others bringing textiles from overseas to sell to retailers. 3. Retailers — entities buying clothing and home textiles directly from foreign sources.</div>
+  <div class="divider"></div>
+  <div class="sh">Eco-modulation of fees</div>
+  <p>EPR fees under the revised WFD must be adjusted based on sustainability criteria — such as those developed under ESPR — considering factors like durability and recyclability. This "eco-modulation" approach links what producers pay to how sustainable their textiles are, incentivising better design.</p>
+  <div class="divider"></div>
+  <div class="sh">Role of social economy enterprises</div>
+  <div class="callout ok"><span class="cl">Special status for social enterprises</span>Social economy enterprises engaged in second-hand textile collection and management are exempt from EPR obligations, allowed to operate their own collection systems, and entitled to have their textile waste managed at no cost by PROs.</div>
+  <div class="quiz-area" id="qb1"></div>
+  <div class="tutor-area"><div class="th">AI Tutor</div><div class="msgs" id="ca1"></div><div class="ir"><input class="ci" id="ci1" placeholder="e.g. What are the key dates for the revised WFD?" onkeydown="if(event.key==='Enter')ask(1)"><button class="ab" id="sb1" onclick="ask(1)">Ask</button></div></div>
+  <div class="nav-row"><button class="bb" onclick="go(0)">← Back</button><span class="ni">2 of 11</span><button class="bf" onclick="nxt(1)">Next →</button></div>
+</div>
+
+<!-- M3 -->
+<div class="panel" id="p2">
+  <div class="eyebrow">Module 03 · ESPR</div>
+  <div class="mod-title">ESPR — Ecodesign for Sustainable Products & Unsold Goods Ban</div>
+  <div class="sh">What ESPR is</div>
+  <p>Regulation (EU) 2024/1781, known as ESPR, entered into force 18 July 2024. It replaces the old Ecodesign Directive 2009/125/EC, which focused almost exclusively on energy efficiency. ESPR massively expands scope to the full sustainability lifecycle of virtually all products — including textiles.</p>
+  <div class="callout info"><span class="cl">ESPR covers</span><span class="pill b">Durability</span><span class="pill b">Reliability</span><span class="pill b">Repairability</span><span class="pill b">Reusability</span><span class="pill b">Upgradability</span><span class="pill b">Recycled content</span><span class="pill b">Carbon footprint</span><span class="pill b">Hazardous substances</span><span class="pill b">Resource efficiency</span></div>
+  <div class="divider"></div>
+  <div class="sh">How it works — framework + delegated acts</div>
+  <p>ESPR is a framework regulation. Product-specific requirements are set via delegated acts adopted by the European Commission on a product-by-product basis. The first wave of priority product groups confirmed for ESPR delegated acts includes textiles and apparel, mattresses, furniture, tyres, iron and steel, aluminium, and 16 energy-related products.</p>
+  <div class="callout warn"><span class="cl">Textile delegated act — expected 2027</span>A dedicated delegated act for textiles (and a separate one for footwear later) will define minimum product performance requirements and DPP content. Brands will then have approximately 18 months to comply — exact grace period to be confirmed in the act itself.</div>
+  <div class="divider"></div>
+  <div class="sh">Ban on destruction of unsold goods</div>
+  <p>On 9 February 2025, the European Commission adopted new measures under ESPR banning the destruction of unsold apparel, clothing accessories, and footwear. Every year in Europe an estimated 4–9% of unsold textiles are destroyed before ever being worn, generating around 5.6 million tonnes of CO₂ — almost equal to Sweden's total net emissions.</p>
+  <div class="tl">
+    <div class="tli"><div class="ty">Q2 2026 (19 July 2026)</div><span class="tn">Ban applies to large enterprises</span><div class="td">Large brands cannot destroy unsold apparel, clothing accessories, or footwear. Derogations exist for safety reasons or product damage.</div></div>
+    <div class="tli"><div class="ty">February 2027</div><span class="tn">Mandatory disclosure starts</span><div class="td">Standardised disclosure of volumes and weights of unsold consumer goods discarded per year — published on company websites.</div></div>
+    <div class="tli"><div class="ty">2030</div><span class="tn">Ban extends to medium-sized brands</span><div class="td">Medium enterprises become subject to the destruction ban and disclosure requirements.</div></div>
+  </div>
+  <div class="callout ok"><span class="cl">What counts as destruction?</span>The concept covers the last three activities on the waste hierarchy — recycling, other recovery, and disposal of unsold goods. Preparation for reuse, including refurbishment and remanufacturing, is NOT considered destruction and remains permitted.</div>
+  <div class="divider"></div>
+  <div class="sh">ESPR + WFD EPR — the link</div>
+  <p>ESPR and the revised WFD work together: ESPR sets the sustainability criteria (durability, recyclability) that then feed directly into the eco-modulation of EPR fees under the WFD. More sustainable products = lower EPR fees.</p>
+  <div class="quiz-area" id="qb2"></div>
+  <div class="tutor-area"><div class="th">AI Tutor</div><div class="msgs" id="ca2"></div><div class="ir"><input class="ci" id="ci2" placeholder="e.g. When does the unsold goods ban take effect for large brands?" onkeydown="if(event.key==='Enter')ask(2)"><button class="ab" id="sb2" onclick="ask(2)">Ask</button></div></div>
+  <div class="nav-row"><button class="bb" onclick="go(1)">← Back</button><span class="ni">3 of 11</span><button class="bf" onclick="nxt(2)">Next →</button></div>
+</div>
+
+<!-- M4 -->
+<div class="panel" id="p3">
+  <div class="eyebrow">Module 04 · DPP</div>
+  <div class="mod-title">Digital Product Passport for Textiles</div>
+  <div class="sh">What is the Digital Product Passport?</div>
+  <p>The Digital Product Passport (DPP) is one of ESPR's most significant innovations — a mandatory digital data carrier (e.g. QR code) attached to products containing information about their sustainability throughout the lifecycle. It enables recyclers, consumers, regulators, and supply chain actors to make better decisions.</p>
+  <div class="callout info"><span class="cl">DPP expected to cover for textiles</span>Environmental impact, material composition, key manufacturing processes, product journey, durability information, care instructions, recyclability guidance, and chemical safety data. Exact content will be defined in the textile delegated act.</div>
+  <div class="divider"></div>
+  <div class="sh">DPP timeline for textiles</div>
+  <div class="tl">
+    <div class="tli"><div class="ty">June 2024</div><span class="tn">ESPR adopted — DPP legal basis established</span><div class="td">ESPR creates the framework for DPP. Mandatory for all products for which a delegated act exists.</div></div>
+    <div class="tli"><div class="ty">April 2025</div><span class="tn">ESPR Work Programme 2025–2030 published</span><div class="td">European Commission published the Work Programme confirming textiles as a priority. Consultation on rules for DPP service providers also opened.</div></div>
+    <div class="tli"><div class="ty">2027</div><span class="tn">Textile delegated act adopted</span><div class="td">Defines DPP content requirements specifically for apparel. Footwear addressed separately via a later delegated act.</div></div>
+    <div class="tli"><div class="ty">~2028–2029</div><span class="tn">Brands must comply with DPP</span><div class="td">18-month implementation period after delegated act adoption. SMEs are included; EU support measures expected.</div></div>
+  </div>
+  <div class="divider"></div>
+  <div class="sh">Three milestones to full DPP operationalisation</div>
+  <div class="row3">
+    <div class="mc"><div class="mt">Milestone 1 — Regulation</div><div class="md">ESPR introduces the DPP concept, describes the scope, and identifies key features (Articles 8–11).</div></div>
+    <div class="mc"><div class="mt">Milestone 2 — Standards</div><div class="md">Essential technical requirements developed through standardisation. GS1 standards (barcodes, QR, RFID) are primary data carriers under consideration.</div></div>
+    <div class="mc"><div class="mt">Milestone 3 — Delegated acts</div><div class="md">Product-specific information defined for each product group. Textile act expected 2027.</div></div>
+  </div>
+  <div class="divider"></div>
+  <div class="sh">What the DPP means for brands</div>
+  <p>Brands placing products on the EU market — regardless of company size or where they are headquartered — must carry DPP data for in-scope products. The DPP must be linked to the physical product (via QR, RFID, or similar data carrier), and where a new DPP is created for a product that already has one, it must be linked to the original.</p>
+  <div class="callout warn"><span class="cl">Data management challenge</span>The DPP requires granular product-level data on materials, manufacturing processes, and environmental footprint — data that many brands do not currently collect systematically. Building DPP-ready data infrastructure now is essential to meeting the 2027–2029 compliance window.</div>
+  <div class="quiz-area" id="qb3"></div>
+  <div class="tutor-area"><div class="th">AI Tutor</div><div class="msgs" id="ca3"></div><div class="ir"><input class="ci" id="ci3" placeholder="e.g. What data will a textile DPP need to contain?" onkeydown="if(event.key==='Enter')ask(3)"><button class="ab" id="sb3" onclick="ask(3)">Ask</button></div></div>
+  <div class="nav-row"><button class="bb" onclick="go(2)">← Back</button><span class="ni">4 of 11</span><button class="bf" onclick="nxt(3)">Next →</button></div>
+</div>
+
+<!-- M5 -->
+<div class="panel" id="p4">
+  <div class="eyebrow">Module 05 · Country Overview</div>
+  <div class="mod-title">National Textile EPR Schemes — Who's Ahead</div>
+  <div class="sh">Active schemes (already operating)</div>
+  <table>
+    <tr><th>Country</th><th>Status</th><th>Key PRO(s)</th><th>Scope</th></tr>
+    <tr><td class="lc">France</td><td><span class="pill g">Active 15+ years</span></td><td>Refashion</td><td>Apparel, footwear, home textiles. Legal basis: Law N°2020-105 (AGEC). Includes eco-modulation via bonus/malus system.</td></tr>
+    <tr><td class="lc">Netherlands</td><td><span class="pill g">Active (since 2023)</span></td><td>Multiple</td><td>Clothing, home textiles. Note: 55% of collected textiles are exported for sorting — a key challenge.</td></tr>
+    <tr><td class="lc">Hungary</td><td><span class="pill g">Active (since July 2023)</span></td><td>Multiple</td><td>National scheme operational. Data prior to July 2023 precedes the scheme's introduction.</td></tr>
+    <tr><td class="lc">Latvia</td><td><span class="pill g">Active</span></td><td>Multiple</td><td>Operational national scheme in place.</td></tr>
+  </table>
+  <div class="sh">Schemes in development (2026–2028)</div>
+  <table>
+    <tr><th>Country</th><th>Status</th><th>Scope</th></tr>
+    <tr><td class="lc">Italy</td><td><span class="pill a">Draft decree published</span></td><td>Clothing, footwear, accessories, leather goods, home textiles, mattresses. Implementation expected 2026.</td></tr>
+    <tr><td class="lc">Spain</td><td><span class="pill a">Royal Decree draft published 2025</span></td><td>Apparel, footwear, household and technical textiles, leather goods. No confirmed enforcement date yet.</td></tr>
+    <tr><td class="lc">Germany, Sweden, Belgium, Slovakia</td><td><span class="pill b">Preparatory stage</span></td><td>All must comply with revised WFD — national schemes required by April 2028.</td></tr>
+    <tr><td class="lc">All other EU Member States</td><td><span class="pill b">Required by April 2028</span></td><td>Revised WFD mandates fully operational EPR schemes for all 27 Member States by April 2028.</td></tr>
+  </table>
+  <div class="divider"></div>
+  <div class="sh">France's Refashion — the benchmark</div>
+  <div class="callout ok"><span class="cl">France — more than 15 years of experience</span>France's EPR scheme (via Refashion PRO) is the most mature in the EU. Beyond basic fee collection, the AGEC law requires producers to: adopt eco-design approaches; promote product life extension; support reuse, recycling, and repair networks; contribute to development aid for collection infrastructure; and use the Triman Logo. A "repair bonus" enables consumers to recover up to €25 for using shoemaker or tailor services.</div>
+  <div class="divider"></div>
+  <div class="sh">US state-level textile EPR</div>
+  <p>There is no federal textile EPR in the United States. Regulation is emerging at state level: California has adopted an active textile EPR law; New York and Washington are in the proposal stage.</p>
+  <div class="quiz-area" id="qb4"></div>
+  <div class="tutor-area"><div class="th">AI Tutor</div><div class="msgs" id="ca4"></div><div class="ir"><input class="ci" id="ci4" placeholder="e.g. When must Italy's textile EPR scheme be operational?" onkeydown="if(event.key==='Enter')ask(4)"><button class="ab" id="sb4" onclick="ask(4)">Ask</button></div></div>
+  <div class="nav-row"><button class="bb" onclick="go(3)">← Back</button><span class="ni">5 of 11</span><button class="bf" onclick="nxt(4)">Next →</button></div>
+</div>
+
+<!-- M6 -->
+<div class="panel" id="p5">
+  <div class="eyebrow">Module 06 · Compliance</div>
+  <div class="mod-title">Brand Compliance Obligations Under Textile EPR</div>
+  <div class="sh">The compliance checklist</div>
+  <div class="row2">
+    <div class="mc"><div class="mt">1. Registration</div><div class="md">Register with a PRO (or build an individual system) in each EU Member State where you sell. Online marketplaces must verify producers are registered before allowing them to list products.</div></div>
+    <div class="mc"><div class="mt">2. Data collection</div><div class="md">Establish systems to track textile production, sales, and waste management activities. Granular product-level data will also be needed for DPP compliance.</div></div>
+    <div class="mc"><div class="mt">3. Reporting</div><div class="md">Report quantities placed on the market per country, per year — in the format and frequency required by each national EPR scheme.</div></div>
+    <div class="mc"><div class="mt">4. Fee payment</div><div class="md">Pay EPR fees calculated based on textiles placed on the market. Fees are eco-modulated — more sustainable products pay less.</div></div>
+    <div class="mc"><div class="mt">5. Consumer communication</div><div class="md">Provide clear labelling on textiles about disposal and recycling options. Educate consumers on responsible textile disposal.</div></div>
+    <div class="mc"><div class="mt">6. Continuous compliance</div><div class="md">Adapt business practices continuously. Compliance audits and programme effectiveness evaluations are part of the ongoing obligation.</div></div>
+  </div>
+  <div class="divider"></div>
+  <div class="sh">Products in scope</div>
+  <div class="callout info"><span class="cl">Textile products covered</span>Consumer clothing, work and corporate wear, bedclothes, table linen, household linen, and footwear. National schemes may include accessories, leather goods, and mattresses (Italy's draft does).</div>
+  <div class="divider"></div>
+  <div class="sh">Online marketplaces — new obligations</div>
+  <p>Online marketplaces are explicitly not excluded from EPR obligations. Member States must ensure platforms verify that producers are registered in EPR registries before placing their products. Marketplaces are liable in cases of non-compliance when no other responsible actor (importer, distributor, producer, or authorised representative) can be identified in the EU.</div>
+  <div class="divider"></div>
+  <div class="sh">Eco-modulation parameters</div>
+  <p>EPR fees must be adjusted based on sustainability criteria. Key parameters being discussed at EU level include: durability, recyclability (linked to ESPR criteria), use of recycled content, presence of hazardous substances, and reparability. The goal is to make fast fashion more expensive to produce (higher EPR fees) and circular fashion cheaper.</p>
+  <div class="callout warn"><span class="cl">Multi-country complexity</span>Until the WFD harmonisation is fully implemented, brands operating across multiple EU markets must manage different national EPR schemes, PROs, fee structures, and reporting formats. This is the core compliance challenge — similar to what packaging producers face today.</div>
+  <div class="quiz-area" id="qb5"></div>
+  <div class="tutor-area"><div class="th">AI Tutor</div><div class="msgs" id="ca5"></div><div class="ir"><input class="ci" id="ci5" placeholder="e.g. What data does a brand need to collect for EPR compliance?" onkeydown="if(event.key==='Enter')ask(5)"><button class="ab" id="sb5" onclick="ask(5)">Ask</button></div></div>
+  <div class="nav-row"><button class="bb" onclick="go(4)">← Back</button><span class="ni">6 of 11</span><button class="bf" onclick="nxt(5)">Next →</button></div>
+</div>
+
+<!-- M7 -->
+<div class="panel" id="p6">
+  <div class="eyebrow">Module 07 · Reporting</div>
+  <div class="mod-title">CSRD, CSDDD & Omnibus I</div>
+  <div class="sh">CSRD — Corporate Sustainability Reporting Directive</div>
+  <p>CSRD standardises sustainability reporting across the EU. It requires companies to publish non-financial disclosures covering Environmental, Social and Governance (ESG) topics, following the European Sustainability Reporting Standards (ESRS). This includes Scope 1, 2, and 3 emissions, climate risks, targets, and plans.</p>
+  <div class="callout info"><span class="cl">Who must report under CSRD?</span>EU and non-EU companies operating in the EU that meet both thresholds: more than 1,000 employees AND more than €450 million net annual turnover. Non-EU parent companies with €450m+ EU turnover via an EU subsidiary. SMEs are excluded from mandatory CSRD reporting.</div>
+  <table>
+    <tr><th>Wave</th><th>Companies</th><th>First report (FY)</th></tr>
+    <tr><td class="lc">Wave 1</td><td>Former NFRD companies (>500 employees, public interest)</td><td>2025 (FY2024)</td></tr>
+    <tr><td class="lc">Wave 2</td><td>Large EU brands >1,000 employees + €450m turnover</td><td>2028 (FY2027)</td></tr>
+    <tr><td class="lc">Wave 3</td><td>Non-EU parent groups with €450m+ EU turnover</td><td>2029 (FY2028)</td></tr>
+    <tr><td class="lc">SMEs</td><td>Removed from mandatory scope; voluntary VSME ESRS available</td><td>Not required</td></tr>
+  </table>
+  <div class="divider"></div>
+  <div class="sh">CSDDD — Corporate Sustainability Due Diligence Directive</div>
+  <p>CSDDD (also known as CS3D) requires companies to implement human rights and environmental due-diligence processes — identifying, assessing, preventing, mitigating, and addressing negative impacts in their own operations and direct suppliers. Under Omnibus I, obligations are now risk-based and focused primarily on tier-1 suppliers.</p>
+  <div class="callout warn"><span class="cl">CSDDD thresholds</span>Brands with more than 5,000 employees and more than €1.5 billion in global turnover. Non-EU companies with more than €1.5 billion in net turnover within the EU. From 2029: first application of due-diligence obligations (FY2028).</div>
+  <div class="divider"></div>
+  <div class="sh">Omnibus I — simplification package</div>
+  <p>Omnibus I amends both CSRD and CSDDD to reduce administrative burden while maintaining core sustainability obligations. It narrows CSDDD scope to focus on direct (tier-1) suppliers, removes the requirement for a climate transition plan, and will develop a centralised digital portal for reporting templates. Final approval by EU Member States expected early 2026.</p>
+  <div class="callout ok"><span class="cl">What Omnibus I changes</span>CSRD: scope limited to >1,000 employees and €450m+ turnover (was lower). CSDDD: risk-based approach focused on tier-1 suppliers; climate transition plan no longer mandatory. Timeline: CSRD simplification exempts Wave 1 companies from FY2025–2026 reporting.</div>
+  <div class="quiz-area" id="qb6"></div>
+  <div class="tutor-area"><div class="th">AI Tutor</div><div class="msgs" id="ca6"></div><div class="ir"><input class="ci" id="ci6" placeholder="e.g. Does my brand need to report under CSRD?" onkeydown="if(event.key==='Enter')ask(6)"><button class="ab" id="sb6" onclick="ask(6)">Ask</button></div></div>
+  <div class="nav-row"><button class="bb" onclick="go(5)">← Back</button><span class="ni">8 of 11</span><button class="bf" onclick="nxt(6)">Next →</button></div>
+</div>
+
+<!-- M8 -->
+<div class="panel" id="p7">
+  <div class="eyebrow">Module 08 · CSRD &amp; ESRS</div>
+  <div class="mod-title">CSRD &amp; ESRS — The Reporting Standards Explained</div>
+  <p>The Corporate Sustainability Reporting Directive (CSRD) requires large companies to publish detailed, verified ESG reports following the European Sustainability Reporting Standards (ESRS) — 12 specific standards defining exactly what and how to report. For fashion brands, this is a fundamental shift: sustainability moves from voluntary narrative to mandatory, audited, structured disclosure.</p>
+  <div class="co i"><span class="cl">Post-Omnibus I thresholds</span>More than <strong>1,000 employees AND more than €450m</strong> annual turnover — both must be met. SMEs excluded. Non-EU parent companies with €450m+ EU turnover via a subsidiary are also in scope.</div>
+
+  <div class="sh">Reporting thresholds &amp; timeline</div>
+  <table><thead><tr><th>Who</th><th>Thresholds</th><th>First report</th></tr></thead><tbody>
+  <tr><td class="tk">Former NFRD brands</td><td>&gt;500 employees, EU public interest entity</td><td>2025 (FY2024) — transition exemption for FY2025–2026</td></tr>
+  <tr><td class="tk">Large EU brands</td><td>&gt;1,000 employees AND &gt;€450m turnover</td><td>2028 (FY2027)</td></tr>
+  <tr><td class="tk">Non-EU parent companies</td><td>&gt;€450m EU turnover via EU subsidiary</td><td>2029 (FY2028)</td></tr>
+  <tr><td class="tk">SMEs</td><td>Excluded from mandatory scope</td><td>Voluntary VSME ESRS standard available</td></tr>
+  </tbody></table>
+
+  <div class="sh">The 12 ESRS standards — 4 categories</div>
+  <div class="g2">
+    <div class="mc"><div class="mct">Cross-cutting (mandatory for all)</div><div class="mcd"><strong>ESRS 1</strong> — General Principles: the framework rules for applying all other standards<br><br><strong>ESRS 2</strong> — General Disclosures: governance, strategy, materiality assessment, stakeholder engagement. Also covers value chain mapping.</div></div>
+    <div class="mc"><div class="mct">Governance</div><div class="mcd"><strong>G1 — Business Conduct</strong><br>Anti-bribery, corruption prevention, lobbying, and supply chain payment practices. Relevant for brands with complex multi-country supplier bases.</div></div>
+  </div>
+
+  <div class="sh">Environment standards (subject to double materiality)</div>
+  <table><thead><tr><th>Standard</th><th>What fashion brands report</th></tr></thead><tbody>
+  <tr><td class="tk">E1 — Climate Change</td><td>Scope 1, 2, and 3 GHG emissions; climate-related risks; transition plan. For fashion, Scope 3 typically represents 90%+ of total emissions — covering fabric production, manufacturing, logistics, and consumer use. This is the most data-intensive standard for most brands.</td></tr>
+  <tr><td class="tk">E2 — Pollution</td><td>Release of chemical substances into air, water, and soil. High relevance for wet processing, dyeing, and finishing operations across the supply chain.</td></tr>
+  <tr><td class="tk">E3 — Water &amp; Marine Resources</td><td>Water consumption and intensity per production stage. Cotton and natural fibre supply chains are water-intensive — typically high materiality for fashion brands.</td></tr>
+  <tr><td class="tk">E4 — Biodiversity &amp; Ecosystems</td><td>Land use and ecosystem impacts. Relevant for natural fibre sourcing — cotton, wool, down, and leather.</td></tr>
+  <tr><td class="tk">E5 — Resource Use &amp; Circular Economy</td><td>Material inputs (virgin vs recycled), waste generation, product circularity. <strong>EPR data feeds directly into E5</strong> — recycled content rates, recyclability scores, and end-of-life data all required here.</td></tr>
+  </tbody></table>
+
+  <div class="sh">Social standards (subject to double materiality)</div>
+  <table><thead><tr><th>Standard</th><th>What fashion brands report</th></tr></thead><tbody>
+  <tr><td class="tk">S1 — Own Workforce</td><td>Working conditions, wages, health &amp; safety, training, and diversity for direct employees.</td></tr>
+  <tr><td class="tk">S2 — Workers in Value Chain</td><td>Working conditions throughout supply chain — Tier 1 and Tier 2 suppliers. Wages, safety, forced labour, child labour. Typically the <strong>highest-risk area for fashion brands</strong>.</td></tr>
+  <tr><td class="tk">S3 — Affected Communities</td><td>Impacts on communities near production facilities — land rights, water access, local economic impacts.</td></tr>
+  <tr><td class="tk">S4 — Consumers &amp; End-users</td><td>Product safety, responsible marketing, customer data privacy, and greenwashing risks.</td></tr>
+  </tbody></table>
+
+  <div class="sh">Double materiality — the key concept</div>
+  <div class="g2">
+    <div class="mc"><div class="mct">Financial materiality</div><div class="mcd">How sustainability issues create <strong>financial risks or opportunities for your company</strong>. E.g. physical climate risks to cotton supply raising input costs; regulatory risks from ESPR non-compliance.</div></div>
+    <div class="mc"><div class="mct">Impact materiality</div><div class="mcd">How your operations <strong>impact the environment and society</strong>. E.g. GHG emissions from your supply chain, wastewater from dyeing, labour conditions in Tier 2 factories.</div></div>
+  </div>
+  <p>Both must be assessed. Topics material from either angle must be fully reported. This is what makes CSRD significantly more demanding than previous voluntary ESG reporting.</p>
+
+  <div class="sh">Omnibus I simplification (Dec 2025)</div>
+  <div class="co w"><span class="cl">Key changes</span>Raises CSRD thresholds (fewer companies in scope). Mandates simplified ESRS via Delegated Act expected 2026. First reports using simplified ESRS from 2028. Textile-specific ESRS under development but now <strong>voluntary</strong> — not mandatory sector standard. Former NFRD companies exempt from FY2025–2026 reporting.</div>
+
+  <div class="sh">What this means for buying and product teams</div>
+  <table><thead><tr><th>ESRS standard</th><th>Key data needed — and where it comes from</th></tr></thead><tbody>
+  <tr><td class="tk">E1 (Climate)</td><td>Scope 3 requires supplier-level carbon data, logistics emissions, and consumer use data. Buying decisions are Scope 3.</td></tr>
+  <tr><td class="tk">E5 (Circular Economy)</td><td>% recycled content per product, recyclability rates, waste generated. EPR fees and waste diverted feed here.</td></tr>
+  <tr><td class="tk">S2 (Value Chain Workers)</td><td>Supplier social audits, wage data, H&amp;S incidents across Tier 1 and Tier 2. Sourcing decisions drive this data.</td></tr>
+  <tr><td class="tk">ESRS 2 (General)</td><td>Double materiality assessment, governance, stakeholder engagement, value chain mapping — typically led by sustainability team but sourcing data is essential input.</td></tr>
+  </tbody></table>
+
+  <div class="sh">CSRD &amp; ESRS timeline</div>
+  <div class="tl"><div class="tli"><div class="ty">2023</div><span class="tn">CSRD entered EU law — ESRS adopted as the reporting framework</span></div>
+  <div class="tli"><div class="ty">2025</div><span class="tn">First ESRS-based reports by former NFRD companies (FY2024)</span></div>
+  <div class="tli"><div class="ty">Dec 2025</div><span class="tn">Omnibus I approved — ESRS simplification mandated; textile-specific ESRS now voluntary</span></div>
+  <div class="tli"><div class="ty">2026</div><span class="tn">EU expected to adopt Delegated Act with simplified ESRS</span></div>
+  <div class="tli"><div class="ty">2028</div><span class="tn">Large EU brands — first reports using simplified ESRS (FY2027)</span></div>
+  <div class="tli"><div class="ty">2029</div><span class="tn">Non-EU parent companies — first reports (FY2028)</span></div></div>
+
+  <div class="quiz-area" id="qb7"></div>
+  <div class="tutor-area"><div class="th">AI Tutor — ask about CSRD &amp; ESRS</div><div class="msgs" id="ca7"></div>
+  <div class="input-row"><input class="ci" id="ci7" placeholder="Ask about ESRS standards, double materiality, or what your brand must report…" onkeydown="if(event.key==='Enter')sendMsg(7)"><button class="sb-btn" onclick="sendMsg(7)">Ask</button></div></div>
+  <div class="nav-row"><button class="bb" onclick="go(6)">← Back</button><span class="ni">8 of 11</span><button class="bf" onclick="nxt(7)">Next →</button></div>
+</div>
+<div class="panel" id="p8">
+  <div class="eyebrow">Module 08 · Consumer Rules</div>
+  <div class="mod-title">Anti-Greenwashing & Consumer Protection Rules</div>
+  <div class="sh">UCPD & ECGT</div>
+  <p>The Unfair Commercial Practices Directive (UCPD) is the EU's core law governing B2C marketing. It sets rules on how brands communicate product features, pricing, promotions, and environmental claims. It has already been enforced against major fashion retailers.</p>
+  <p>The Empowering Consumers for the Green Transition Directive (ECGT) amends the UCPD by introducing explicit bans on certain greenwashing practices — including vague durability claims and unverified sustainability labels. From September 2026, updated UCPD rules are enforceable across all sales channels (online, retail, wholesale) and apply to all product labels, packaging, websites, ads, brand names, and sustainability labels — for both EU and non-EU brands.</p>
+  <div class="callout red"><span class="cl">Banned practices from September 2026</span>Vague environmental claims like "eco-friendly," "green," or "sustainable" without substantiation. Unverified sustainability certification labels. Claims that a product has a neutral, reduced, or positive environmental impact based on carbon offsetting schemes alone.</div>
+  <div class="divider"></div>
+  <div class="sh">France — fast fashion laws</div>
+  <div class="callout warn"><span class="cl">France's anti-fast-fashion measures</span>France has adopted — and is proposing additional — legislation specifically targeting fast fashion and ultra-fast-fashion brands. A national textile Eco-Score (SNET) classifies products from A (lowest environmental impact) to E (highest), used by authorities to determine penalties and EPR fees. A proposed advertising ban from 1 January 2026 would prohibit ads for ultra-fast-fashion including influencer promotions. A proposed parcel eco-tax of €2–4 applies to small parcels (&lt;2 kg) with textile products shipped from outside the EU.</div>
+  <div class="divider"></div>
+  <div class="sh">EU Textile Labelling Regulation</div>
+  <p>A revision of the EU Textile Labelling Regulation is expected to introduce specifications for both physical and digital labelling of textiles, including sustainability and circularity parameters aligned with ESPR requirements. This will link directly to DPP requirements once the textile delegated act is adopted.</div>
+  <div class="divider"></div>
+  <div class="sh">Key enforcement cases</div>
+  <p>Major fashion retailers have already faced enforcement actions under the existing UCPD for misleading sustainability claims on collections marketed as "sustainable" or "eco-friendly." From 2026, the tightened rules will make such claims significantly harder to make without robust substantiation.</p>
+  <div class="quiz-area" id="qb8"></div>
+  <div class="tutor-area"><div class="th">AI Tutor</div><div class="msgs" id="ca8"></div><div class="ir"><input class="ci" id="ci8" placeholder="e.g. What sustainability claims can brands no longer make?" onkeydown="if(event.key==='Enter')ask(7)"><button class="ab" id="sb7" onclick="ask(7)">Ask</button></div></div>
+  <div class="nav-row"><button class="bb" onclick="go(6)">← Back</button><span class="ni">9 of 11</span><button class="bf" onclick="nxt(7)">Next →</button></div>
+</div>
+
+<!-- M9 -->
+<div class="panel" id="p9">
+  <div class="eyebrow">Module 09 · Global Picture</div>
+  <div class="mod-title">Global Textile EPR Landscape</div>
+  <div class="sh">Where mandatory textile EPR exists today</div>
+  <table>
+    <tr><th>Region / Country</th><th>Status</th><th>Notes</th></tr>
+    <tr><td class="lc">France</td><td><span class="pill g">Active</span></td><td>Pioneer — operating 15+ years via Refashion. Apparel, footwear, home textiles.</td></tr>
+    <tr><td class="lc">Netherlands</td><td><span class="pill g">Active (2023)</span></td><td>Collective scheme. Challenge: ~55% of collected textiles exported for sorting.</td></tr>
+    <tr><td class="lc">Hungary</td><td><span class="pill g">Active (July 2023)</span></td><td>National scheme operational since July 2023.</td></tr>
+    <tr><td class="lc">Latvia</td><td><span class="pill g">Active</span></td><td>Operational national scheme.</td></tr>
+    <tr><td class="lc">All EU Member States</td><td><span class="pill b">Mandatory by April 2028</span></td><td>Revised WFD requires all 27 MS to have fully operational national textile EPR schemes.</td></tr>
+    <tr><td class="lc">California (USA)</td><td><span class="pill g">Active</span></td><td>First US state with active textile EPR law. No federal equivalent.</td></tr>
+    <tr><td class="lc">New York, Washington (USA)</td><td><span class="pill a">Proposal stage</span></td><td>Active legislative proposals but not yet adopted.</td></tr>
+    <tr><td class="lc">Australia, Colombia</td><td><span class="pill a">Voluntary</span></td><td>Voluntary EPR-type schemes operating.</td></tr>
+    <tr><td class="lc">Chile</td><td><span class="pill a">Debated</span></td><td>Policy under development.</td></tr>
+    <tr><td class="lc">Ghana, Kenya</td><td><span class="pill a">Debated</span></td><td>Under discussion — both are major destinations for EU used clothing exports.</td></tr>
+    <tr><td class="lc">Brazil, Japan, India, South Korea</td><td><span class="pill r">Not for textiles</span></td><td>Have EPR for other waste streams but have not yet extended it to textiles.</td></tr>
+  </table>
+  <div class="divider"></div>
+  <div class="sh">The global used clothing trade problem</div>
+  <p>More than 80% of reusable clothing collected through formal systems is exported after sorting. OECD countries made up 71% of global used textile exports in 2021, with just 16 countries generating 80% of those exports. Importing countries (often in Africa and Asia) frequently lack the infrastructure to manage what arrives — leading to incineration, landfill, and serious environmental damage.</p>
+  <div class="callout warn"><span class="cl">The new WFD rule on exports</span>All separately collected textiles are now classified as waste in the EU. Member States must ensure they undergo sorting operations before shipment. Unsorted textile waste is subject to the Waste Shipment Regulation — preventing it from being falsely labelled as reusable and exported without controls.</div>
+  <div class="divider"></div>
+  <div class="sh">The case for global harmonisation</div>
+  <p>The Global Fashion Agenda's 2025 EPR mapping aims to identify requirements across different schemes and push for global harmonisation — reducing compliance costs for companies and avoiding the fragmentation that slows down effective waste management. The EU's leading role in legislating for textile EPR is increasingly influencing policy debates worldwide.</p>
+  <div class="quiz-area" id="qb9"></div>
+  <div class="tutor-area"><div class="th">AI Tutor</div><div class="msgs" id="ca9"></div><div class="ir"><input class="ci" id="ci9" placeholder="e.g. Which countries already have mandatory textile EPR?" onkeydown="if(event.key==='Enter')ask(8)"><button class="ab" id="sb8" onclick="ask(8)">Ask</button></div></div>
+  <div class="nav-row"><button class="bb" onclick="go(7)">← Back</button><span class="ni">10 of 11</span><button class="bf" onclick="nxt(8)">Next →</button></div>
+</div>
+
+<!-- M10 -->
+<div class="panel" id="p10">
+  <div class="eyebrow">Module 10 · Roadmap</div>
+  <div class="mod-title">2025–2030 Compliance Roadmap</div>
+  <div class="sh">The full regulatory timeline</div>
+  <div class="tl">
+    <div class="tli"><div class="ty">January 2025</div><span class="tn">Separate textile collection mandatory — all EU Member States</span><div class="td">Every Member State must have a separate textile waste collection system in operation.</div></div>
+    <div class="tli"><div class="ty">February 2025</div><span class="tn">ESPR delegated act on unsold goods destruction adopted</span><div class="td">European Commission adopts rules on the ban on destruction of unsold apparel and footwear.</div></div>
+    <div class="tli"><div class="ty">April 2025</div><span class="tn">ESPR Work Programme 2025–2030 published</span><div class="td">Textiles confirmed as first-wave priority. Consultation on DPP service provider rules opens.</div></div>
+    <div class="tli"><div class="ty">October 2025</div><span class="tn">Revised WFD enters into force</span><div class="td">Harmonised textile EPR framework becomes EU law. 20-month transposition clock starts.</div></div>
+    <div class="tli"><div class="ty">September 2026</div><span class="tn">UCPD/ECGT anti-greenwashing rules enforceable</span><div class="td">Vague sustainability claims and unverified eco-labels become punishable across all sales channels.</div></div>
+    <div class="tli"><div class="ty">19 July 2026</div><span class="tn">Unsold goods destruction ban — large enterprises</span><div class="td">Large brands cannot destroy unsold apparel, clothing accessories, or footwear.</div></div>
+    <div class="tli"><div class="ty">February 2027</div><span class="tn">Unsold goods disclosure starts</span><div class="td">Standardised format for disclosing volumes of discarded unsold goods — mandatory for large brands.</div></div>
+    <div class="tli"><div class="ty">June 2027</div><span class="tn">WFD transposition deadline</span><div class="td">All Member States must have textile EPR rules in national law.</div></div>
+    <div class="tli"><div class="ty">2027</div><span class="tn">ESPR textile delegated act — expected adoption</span><div class="td">Defines minimum product performance requirements and DPP content for apparel. 18-month implementation period begins.</div></div>
+    <div class="tli"><div class="ty">April 2028</div><span class="tn">National textile EPR schemes fully operational</span><div class="td">Registration, reporting, and EPR fee payment mandatory in all 27 EU Member States.</div></div>
+    <div class="tli"><div class="ty">2028–2029</div><span class="tn">DPP compliance required for textiles</span><div class="td">~18 months after delegated act adoption. All brands placing apparel on the EU market must carry DPP.</div></div>
+    <div class="tli"><div class="ty">April 2029</div><span class="tn">Micro-enterprises included in EPR</span><div class="td">Requirements extend to the smallest companies.</div></div>
+    <div class="tli"><div class="ty">2030</div><span class="tn">Unsold goods destruction ban — medium enterprises</span><div class="td">Medium-sized brands subject to the destruction ban and disclosure rules.</div></div>
+  </div>
+  <div class="divider"></div>
+  <div class="sh">Course summary — 10 key takeaways</div>
+  <ul>
+    <li>12.6M tonnes of textile waste generated in the EU in 2019 — only 20% separately collected</li>
+    <li>Revised WFD (Oct 2025) mandates harmonised textile EPR for all 27 Member States by April 2028</li>
+    <li>Obligated producers = manufacturers, importers, and retailers placing textiles on the EU market</li>
+    <li>ESPR (2024/1781) sets ecodesign requirements; textile delegated act expected 2027</li>
+    <li>Destruction of unsold apparel banned for large enterprises from July 2026; medium from 2030</li>
+    <li>Digital Product Passport mandatory for textiles ~2028–2029 (18 months after delegated act)</li>
+    <li>France, Netherlands, Hungary, Latvia already have active textile EPR; Italy and Spain in process</li>
+    <li>CSRD requires large brands (>1,000 employees, >€450m turnover) to report on ESG from 2028</li>
+    <li>Anti-greenwashing rules (UCPD/ECGT) enforceable from September 2026 — vague claims banned</li>
+    <li>EPR fees are eco-modulated: more sustainable products pay less, fast fashion pays more</li>
+  </ul>
+  <div class="quiz-area" id="qb10"></div>
+  <div class="tutor-area"><div class="th">AI Tutor — ask anything about the full course</div><div class="msgs" id="ca10"></div><div class="ir"><input class="ci" id="ci10" placeholder="Ask any question about textile regulations, EPR, ESPR, DPP, CSRD…" onkeydown="if(event.key==='Enter')ask(9)"><button class="ab" id="sb9" onclick="ask(9)">Ask</button></div></div>
+  <div class="nav-row"><button class="bb" onclick="go(8)">← Back</button><span class="ni">11 of 11</span><button class="bfin" onclick="finish()">Complete course</button></div>
+</div>
+
+</div>
+</div>
+
+<script>
+const NM=11;
+const done=new Array(NM).fill(false);
+const ctxs=[
+"EU textile sustainability regulations tutor, Module 1: EPR and the textile waste problem. Key facts: EU textile sector €170bn turnover, 1.3M employees. In 2019: 12.6M tonnes textile waste, only ~20% separately collected. 4-9% of unsold textiles destroyed, generating ~5.6M tonnes CO2/year. EPR = mandatory fee-based policy where brands/retailers/online marketplaces placing clothing, footwear, household textiles on the market become responsible for end-of-life management. Two ways to comply: individual system (rare) or collective PRO. Fees are ring-fenced for after-use management. >80% of reusable clothing collected through formal systems is exported — often to countries lacking infrastructure. Reply in 2-4 plain sentences, no markdown, no bullet points.",
+"EU textile sustainability regulations tutor, Module 2: Revised WFD textile EPR mandate. Revised WFD entered into force 16 October 2025. Key elements: mandatory harmonised EPR for all 27 EU Member States; producers pay fee per product placed on market; fees finance collection, sorting, reuse, recycling; eco-modulation based on ESPR sustainability criteria. Timeline: Jan 2025 separate collection mandatory; Oct 2025 WFD in force; June 2027 national transposition; April 2028 schemes operational; April 2029 micro-enterprises included. Obligated producers: manufacturers (incl. online suppliers outside MS), importers, retailers. Social economy enterprises exempt, allowed own collection systems, waste managed free of charge by PROs. New rule: all separately collected textiles classified as waste, must undergo sorting before export. Reply in 2-4 plain sentences, no markdown.",
+"EU textile sustainability regulations tutor, Module 3: ESPR and the unsold goods ban. ESPR = Regulation EU 2024/1781, entered into force 18 July 2024, replaces Ecodesign Directive 2009/125/EC. Framework regulation; product-specific requirements via delegated acts. First wave priority products include textiles and apparel. Textile delegated act expected 2027, then ~18 months for brands to comply. ESPR covers durability, repairability, reusability, recycled content, carbon footprint, hazardous substances, resource efficiency. Unsold goods: Feb 2025 Commission adopted delegated act. Ban on destruction of unsold apparel, clothing accessories, footwear: large enterprises from 19 July 2026; medium from 2030. Mandatory disclosure (standardised format) from February 2027 for large brands. Destruction = recycling, other recovery, disposal of unsold goods. Preparation for reuse is NOT destruction. ~5.6M tonnes CO2/year from unsold textile destruction. Reply in 2-4 plain sentences, no markdown.",
+"EU textile sustainability regulations tutor, Module 4: Digital Product Passport for textiles. DPP = mandatory digital data carrier (QR code etc.) containing product sustainability info throughout lifecycle. Legal basis: ESPR Article 8 (Art 8). Timeline: June 2024 ESPR adopted (DPP basis); April 2025 ESPR Work Programme 2025-2030 published; 2027 textile delegated act expected (defines DPP content); ~2028-29 brands must comply (18 months after delegated act). DPP expected to cover for textiles: environmental impact, material composition, manufacturing processes, product journey, durability, care info, recyclability, chemical safety. Three milestones: 1) Regulation (ESPR framework); 2) Standards (GS1, QR, RFID); 3) Delegated acts (product-specific content). Applies to all brands on EU market regardless of size or headquarters. SMEs included; EU support expected. Footwear addressed via separate delegated act later than apparel. Reply in 2-4 plain sentences, no markdown.",
+"EU textile sustainability regulations tutor, Module 5: National textile EPR schemes. Active: France (Refashion PRO, 15+ years, AGEC Law N°2020-105, apparel/footwear/home textiles, repair bonus up to €25, bonus/malus eco-modulation); Netherlands (active 2023, challenge: 55% collected textiles exported for sorting); Hungary (active July 2023); Latvia (active). In development: Italy (draft decree, scope includes clothing/footwear/accessories/leather/home textiles/mattresses, implementation expected 2026); Spain (Royal Decree draft 2025, no confirmed enforcement date). All 27 EU Member States must have operational schemes by April 2028 (revised WFD). US: no federal EPR; California active; New York and Washington in proposal stage. Australia/Colombia: voluntary schemes. Reply in 2-4 plain sentences, no markdown.",
+"EU textile sustainability regulations tutor, Module 6: Brand compliance obligations. Compliance steps: 1) Register with PRO (or individual system) in each EU MS where you sell; 2) Collect data on textile production, sales, waste management; 3) Report quantities placed on market per country; 4) Pay eco-modulated EPR fees; 5) Provide consumer labelling on disposal/recycling; 6) Ongoing audits and adaptation. Products in scope: consumer clothing, work/corporate wear, bedclothes, table linen, household linen, footwear. Online marketplaces: not excluded; must verify producers are registered; liable for non-compliance if no other responsible actor. Eco-modulation parameters: durability, recyclability, recycled content, hazardous substances, reparability. Multi-country challenge: different national schemes, PROs, fees, formats until WFD harmonisation fully implemented. Reply in 2-4 plain sentences, no markdown.",
+"EU textile sustainability regulations tutor, Module 7: CSRD, CSDDD, Omnibus I. CSRD: standardises EU ESG reporting; requires Scope 1/2/3 emissions, climate risks, targets; thresholds >1,000 employees AND >€450m turnover; Wave 1 former NFRD companies report FY2024 in 2025; large EU brands report FY2027 in 2028; non-EU parents report FY2028 in 2029; SMEs excluded (voluntary VSME ESRS). CSDDD: human rights and environmental due diligence on own operations and direct (tier-1) suppliers; thresholds >5,000 employees + >€1.5bn global turnover OR >€1.5bn EU turnover; from 2029 first obligations (FY2028). Omnibus I: amends both CSRD/CSDDD; narrows CSDDD to risk-based tier-1 focus; removes climate transition plan requirement; centralised digital reporting portal planned; CSRD exempts Wave 1 companies from FY2025-2026 reporting. Reply in 2-4 plain sentences, no markdown.",
+"You are a concise expert tutor on EU textile regulations for fashion professionals. Module: CSRD and ESRS. CSRD = Corporate Sustainability Reporting Directive (entered EU law 2023). Requires large companies to publish detailed ESG reports following ESRS standards. Post-Omnibus I thresholds: more than 1000 employees AND more than 450m euros annual turnover (both must be met). Wave 1 former NFRD: first report 2025 (FY2024), transition exemption for FY2025-2026; large EU brands: first report 2028 (FY2027); non-EU parents with 450m+ EU turnover: first report 2029 (FY2028); SMEs excluded from mandatory scope. ESRS = European Sustainability Reporting Standards. 12 standards in 4 categories: Cross-cutting (ESRS 1 General Principles, ESRS 2 General Disclosures including value chain mapping and materiality), Environment (E1 Climate Change requiring Scope 1/2/3 - Scope 3 is 90%+ of fashion brand emissions covering fabric/manufacturing/logistics/consumer use; E2 Pollution; E3 Water; E4 Biodiversity; E5 Resource Use and Circular Economy - EPR data feeds E5), Social (S1 Own Workforce; S2 Workers in Value Chain - highest risk for fashion; S3 Affected Communities; S4 Consumers), Governance (G1 Business Conduct). Double materiality: must assess both financial risks TO company FROM sustainability AND company's impact ON environment/society. Textile-specific ESRS under development but now voluntary after Omnibus I. Omnibus I Dec 2025: simplifies ESRS, EU to adopt simplified delegated act 2026, first reports using simplified ESRS from 2028. For buying teams: sourcing decisions generate Scope 3 data (E1) and supply chain worker conditions (S2). Answer 2-3 plain sentences, no markdown.",
+"EU textile sustainability regulations tutor, Module 8: Anti-greenwashing and consumer protection. UCPD (Unfair Commercial Practices Directive): core EU B2C marketing law; rules on product features, pricing, environmental claims; already enforced against major fashion retailers. ECGT (Empowering Consumers for Green Transition Directive): amends UCPD; bans vague environmental claims ('eco-friendly', 'green', 'sustainable' without substantiation); bans unverified sustainability labels; bans carbon offsetting-only neutrality claims; from September 2026 enforceable. Applies to all EU and non-EU brands; all sales channels; all product labels, packaging, websites, ads, brand names. France fast-fashion laws: national Eco-Score (SNET) A-E scale for EPR fees/penalties; proposed advertising ban for ultra-fast-fashion from Jan 2026 (incl. influencers); proposed parcel eco-tax €2-4 on small parcels <2kg shipped from outside EU. EU Textile Labelling Regulation revision: expected to introduce physical + digital labels aligned with ESPR/DPP requirements. Reply in 2-4 plain sentences, no markdown.",
+"EU textile sustainability regulations tutor, Module 9: Global textile EPR landscape. Active mandatory: France (15+ years), Netherlands (2023), Hungary (July 2023), Latvia. EU: all 27 MS required by April 2028 (revised WFD). US: no federal EPR; California active; New York/Washington proposals. Australia/Colombia: voluntary. Chile/Ghana/Kenya: debated. Brazil/Japan/India/South Korea: EPR for other streams, not textiles. Global used clothing trade: >80% collected reusable clothing exported post-sorting; OECD countries = 71% of global used textile exports (2021); 16 countries = 80% of exports; importing countries often lack infrastructure → incineration and landfill. New WFD rule: all separately collected textiles classified as waste in EU; must be sorted before export; unsorted waste subject to Waste Shipment Regulation. GFA mapping goal: identify requirements, push global harmonisation to reduce compliance costs. Reply in 2-4 plain sentences, no markdown.",
+"EU textile sustainability regulations tutor, Module 10: 2025-2030 Compliance Roadmap. Full timeline: Jan 2025 separate collection mandatory; Feb 2025 ESPR unsold goods delegated act adopted; Apr 2025 ESPR Work Programme 2025-2030 published; Oct 2025 revised WFD in force; Sep 2026 UCPD/ECGT anti-greenwashing enforceable; Jul 2026 unsold goods destruction ban large enterprises; Feb 2027 unsold goods disclosure starts; Jun 2027 WFD national transposition deadline; 2027 ESPR textile delegated act expected; Apr 2028 national textile EPR schemes operational; 2028-29 DPP compliance for textiles; Apr 2029 micro-enterprises in EPR; 2030 unsold goods ban medium enterprises. Course summary: 12.6M tonnes textile waste EU 2019, 20% collected; revised WFD mandates EPR all 27 MS by Apr 2028; ESPR sets ecodesign/unsold goods ban; DPP mandatory 2028-29; France/Netherlands/Hungary/Latvia already active; CSRD for large brands from 2028; UCPD anti-greenwashing from Sep 2026; EPR fees eco-modulated. Reply in 2-4 plain sentences, no markdown."
+];
+
+const quizzes=[
+[{q:"Approximately how much EU textile waste was generated in 2019, and what share was separately collected?",opts:["5M tonnes, 50% collected","12.6M tonnes, only about 20% collected","20M tonnes, 40% collected","8M tonnes, 30% collected"],a:1,e:"About 12.6 million tonnes of textile waste were generated in the EU in 2019, of which only around one-fifth (20%) was separately collected for reuse or recycling."},{q:"Under fee-based EPR, what happens to the fees collected from obligated producers?",opts:["They go into the general state budget","They are ring-fenced and dedicated to after-use management of the product","They are used to subsidise fast fashion brands","They fund consumer price reductions"],a:1,e:"In fee-based EPR, funding remains ring-fenced and dedicated to the after-use management of the product and related activities such as data-gathering and R&D support."}],
+[{q:"By what date must all EU Member States have fully operational national textile EPR schemes?",opts:["June 2027","October 2025","April 2028","January 2026"],a:2,e:"The revised WFD requires all 27 Member States to have fully operational national textile EPR schemes by April 2028, following transposition into national law by June 2027."},{q:"Under the revised WFD, what special status do social economy enterprises involved in second-hand textiles receive?",opts:["They must pay higher EPR fees","They are exempt from EPR obligations and can have their textile waste managed at no cost by PROs","They are fully excluded from the WFD scope","They must register individually with each Member State"],a:1,e:"Social economy enterprises engaged in second-hand textile collection and management are exempt from EPR obligations, allowed to operate their own collection systems, and entitled to have their waste managed free of charge by PROs."}],
+[{q:"When does the ESPR ban on destruction of unsold apparel and footwear apply to large enterprises?",opts:["January 2025","July 2026 (19 July 2026)","January 2028","February 2030"],a:1,e:"The ban on destruction of unsold apparel, clothing accessories and footwear applies to large enterprises from 19 July 2026. Medium-sized enterprises are included from 2030."},{q:"What does NOT count as 'destruction' under the ESPR unsold goods rules?",opts:["Recycling unsold stock","Landfilling unsold garments","Incineration of unsold products","Preparation for reuse and refurbishment"],a:3,e:"Preparation for reuse, including refurbishment and remanufacturing, is explicitly not considered destruction under ESPR. Destruction covers the last three waste hierarchy steps: recycling, other recovery, and disposal."}],
+[{q:"When is the ESPR textile delegated act (which defines DPP requirements for apparel) expected to be adopted?",opts:["2025","2026","2027","2030"],a:2,e:"The textile-specific ESPR delegated act is expected to be adopted in 2027. Brands will then have approximately 18 months to comply, placing DPP compliance around 2028–2029."},{q:"Who must carry a Digital Product Passport for textiles once the delegated act applies?",opts:["Only large enterprises with >1,000 employees","Only EU-headquartered brands","All brands placing products on the EU market, regardless of size or headquarters","Only manufacturers, not retailers"],a:2,e:"All brands placing products on the EU market must carry the DPP, regardless of company size or headquarters location. SMEs are included, with EU support measures expected."}],
+[{q:"Which PRO manages France's textile EPR scheme?",opts:["Valipac","Refashion","Fostplus","ReFabric"],a:1,e:"France's textile EPR scheme — active for more than 15 years — is managed by Refashion, with the legal basis in Law N°2020-105 on the fight against waste and the circular economy (AGEC)."},{q:"What is the deadline for Italy's textile EPR scheme to become operational?",opts:["2025","2026 (expected)","April 2028","2030"],a:1,e:"Italy has published a draft decree covering clothing, footwear, accessories, leather goods, home textiles, and mattresses, with national implementation expected during 2026."}],
+[{q:"Which type of actor is explicitly included in EU textile EPR obligations and must verify producer registrations?",opts:["Logistics companies","Online marketplaces","Banks financing fashion brands","Raw material suppliers"],a:1,e:"Online marketplaces are explicitly not excluded from EPR obligations. Member States must ensure platforms verify that producers are registered in EPR registries before allowing them to list products."},{q:"What does 'eco-modulation' of EPR fees mean in the textile context?",opts:["All brands pay the same fee regardless of product","Fees are varied based on sustainability criteria — more sustainable products pay less","Fees are calculated only on weight of products","Only fast fashion brands pay EPR fees"],a:1,e:"Eco-modulation varies EPR fees based on sustainability criteria such as durability, recyclability, recycled content, and hazardous substances — incentivising brands to design more circular, environmentally-friendly textiles."}],
+[{q:"What are the CSRD thresholds for mandatory sustainability reporting (post-Omnibus I)?",opts:["Any company selling in the EU","More than 500 employees OR €250m turnover","More than 1,000 employees AND more than €450m net annual turnover","More than 5,000 employees and €1.5bn global turnover"],a:2,e:"Under Omnibus I simplification, CSRD applies to companies with more than 1,000 employees AND more than €450 million net annual turnover — both thresholds must be met."},{q:"What key change did Omnibus I make to CSDDD supply chain obligations?",opts:["Extended due diligence to all tiers of the supply chain","Focused obligations on tier-1 (direct) suppliers in a risk-based approach, removing the climate transition plan requirement","Abolished CSDDD entirely","Required due diligence only for companies with >10,000 employees"],a:1,e:"Under Omnibus I, CSDDD obligations became risk-based and focused primarily on tier-1 (direct) suppliers, with deeper supply-chain checks required only when clear risks are identified. The requirement to adopt a climate transition plan was also removed."}],
+[{q:"Under ESRS, which standard requires disclosure of Scope 3 GHG emissions from fabric production and manufacturing?",opts:["E2 — Pollution","E5 — Resource Use & Circular Economy","E1 — Climate Change","S2 — Workers in Value Chain"],a:2,e:"ESRS E1 (Climate Change) requires Scope 1, 2, and 3 GHG emissions. For fashion brands, Scope 3 typically represents 90%+ of total emissions — including fabric production, manufacturing, logistics, and consumer use."}],
+[{q:"From when are the UCPD/ECGT anti-greenwashing rules enforceable across the EU?",opts:["January 2024","September 2026","January 2028","October 2025"],a:1,e:"The updated UCPD rules — introduced by ECGT — start to apply and can be enforced from September 2026, across all sales channels for all EU and non-EU brands."},{q:"What is France's proposed 'parcel eco-tax' on fashion?",opts:["A fee on all online orders above €50","A €2–4 tax on small parcels under 2 kg with textile products shipped from outside the EU","A tax on retailers selling more than 1,000 SKUs per season","An annual fee for brands using synthetic fibres"],a:1,e:"France's proposed parcel eco-tax applies a €2–4 charge on small parcels (under 2 kg) containing textile products shipped from outside the EU — targeting fast fashion platforms like Shein and Temu."}],
+[{q:"What share of reusable clothing collected through formal EU systems is exported after sorting?",opts:["About 20%","About 40%","More than 80%","Less than 10%"],a:2,e:"More than 80% of reusable clothing collected through formal collection systems is exported after sorting — often to countries that lack the infrastructure to manage it, leading to incineration and landfill."},{q:"Under the revised WFD, what must happen to separately collected textiles before they can be exported?",opts:["They must be cleaned and repaired","They must undergo sorting operations first","They must be assessed for chemical content","They need approval from the PRO only"],a:1,e:"Under the revised WFD, all separately collected textiles are classified as waste and must undergo sorting operations before shipment. Unsorted textile waste is subject to the Waste Shipment Regulation — preventing it from being falsely labelled as reusable and exported without controls."}],
+[{q:"By what year must large enterprises comply with a Digital Product Passport for textiles (approx.)?",opts:["2025","2026","2027","2028–2029"],a:3,e:"The ESPR textile delegated act is expected in 2027, after which brands have approximately 18 months to comply — placing DPP compliance for large enterprises around 2028–2029."},{q:"Which of the following best summarises the relationship between ESPR and EPR in the textile context?",opts:["ESPR replaces EPR for textiles","ESPR sets product design standards; EPR eco-modulates fees based on those standards — they work together","ESPR applies only to packaging, not textiles","EPR is mandatory; ESPR is voluntary for textiles"],a:1,e:"ESPR sets product sustainability requirements (durability, recyclability, etc.) which then directly feed into the eco-modulation of EPR fees under the revised WFD — products meeting higher ESPR standards pay lower EPR fees, creating a powerful incentive for sustainable design."}]
+];
+
+function renderQ(m){
+  const b=document.getElementById('qb'+m);
+  if(b.dataset.r)return;b.dataset.r='1';
+  let h='<div class="qh">Knowledge check</div>';
+  quizzes[m].forEach((q,qi)=>{
+    h+=`<div class="qi" id="qbl${m}${qi}"><div class="ql">Q${qi+1}</div><div class="qt">${q.q}</div><div class="opts">`;
+    q.opts.forEach((o,oi)=>{h+=`<button class="opt" onclick="chk(${m},${qi},${oi})">${o}</button>`;});
+    h+=`</div><div class="fb" id="fb${m}${qi}" style="display:none"></div></div>`;
+  });
+  b.innerHTML=h;
+}
+
+function chk(m,q,chosen){
+  const qd=quizzes[m][q];
+  document.querySelectorAll(`#qbl${m}${q} .opt`).forEach((o,i)=>{
+    o.classList.add('off');
+    if(i===qd.a)o.classList.add('c');
+    else if(i===chosen&&chosen!==qd.a)o.classList.add('w');
+  });
+  const fb=document.getElementById(`fb${m}${q}`);
+  fb.style.display='block';
+  fb.textContent=(chosen===qd.a?'Correct. ':'Not quite. ')+qd.e;
+  fb.style.color=chosen===qd.a?'#15803d':'#b91c1c';
+}
+
+function go(i){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(n=>n.classList.remove('active'));
+  document.getElementById('p'+i).classList.add('active');
+  document.getElementById('n'+i).classList.add('active');
+  renderQ(i);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function nxt(i){
+  if(!done[i]){done[i]=true;mark(i);}
+  if(i+1<NM)go(i+1);
+}
+
+function mark(i){
+  document.getElementById('n'+i).classList.add('done');
+  document.getElementById('d'+i).textContent='✓';upd();
+}
+
+function upd(){
+  const n=done.filter(Boolean).length;
+  document.getElementById('pf').style.width=(n/NM*100)+'%';
+  document.getElementById('pl').textContent=n+' / '+NM+' modules';
+}
+
+function finish(){
+  if(!done[9]){done[9]=true;mark(9);}
+  const el=document.createElement('div');
+  el.className='callout ok';el.style.marginTop='20px';
+  el.innerHTML='<span class="cl">Complete</span>All 10 modules done — well done!';
+  document.getElementById('p9').appendChild(el);
+}
+
+async function ask(m){
+  const inp=document.getElementById('ci'+m),ca=document.getElementById('ca'+m),sb=document.getElementById('sb'+m);
+  const msg=inp.value.trim();if(!msg)return;
+  inp.value='';
+  const um=document.createElement('div');um.className='mu';um.textContent=msg;ca.appendChild(um);
+  const lm=document.createElement('div');lm.className='ma loading';lm.textContent='Thinking…';ca.appendChild(lm);
+  ca.scrollTop=ca.scrollHeight;sb.disabled=true;
+  try{
+    const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({system:ctxs[m],messages:[{role:'user',content:msg}]})});
+    const d=await r.json();
+    const txt=d.content?.map(b=>b.text||'').join('')||'Sorry, no response received.';
+    lm.className='ma';lm.textContent=txt;
+  }catch(e){lm.className='ma';lm.textContent='Connection error — please try again.';}
+  sb.disabled=false;ca.scrollTop=ca.scrollHeight;
+}
+
+renderQ(0);
+</script>
+</body>
+</html>
